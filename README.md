@@ -1,16 +1,18 @@
 # EvidenceTrail
 
-**A small research tool for checking extraction tables before the next review step.**
+EvidenceTrail helps review teams check what they extracted from source reports and work through disagreements.
 
-EvidenceTrail checks extraction tables for missing source locations, inconsistent status labels, duplicate record IDs, and recorded disagreements. An extraction table stores information from source reports, one defined item per row. Researchers can inspect the findings, compare two reviewers' records, and download reports of their checks and decisions.
+[Try the browser demo](https://thethunda01.github.io/evidencetrail/) and choose **Load demo** under **Audit a table**. The sample has 20 synthetic rows and five planted issues. Start with the missing source location in row 6, then choose **Load clean table** to see how the findings change. No account or installation is needed.
+
+Use **Audit a table** to find missing source locations, conflicting status labels, and duplicate record IDs. Each row represents one item extracted from a report.
+
+Use **Compare reviewers** to line up two extraction tables by report and field. The coverage chart shows how many rows from each reviewer could be paired. Inspect their answers side by side, record a decision, and download the log before closing the page. If a replacement CSV fails to load in the browser, the current comparison and its decisions stay available.
 
 **New here? [Read the project's background, rationale, and key themes](docs/project-context.md).**
 
 **Learn the concepts:** [Studies, reports, missingness, agreement, and evidence certainty](docs/biology-and-concepts.md).
 
 This is an early working prototype, version **0.3.0**. The included examples contain synthetic records. EvidenceTrail checks table structure and consistency; scientific accuracy still requires reviewing the sources.
-
-**[Try the live browser demo](https://thethunda01.github.io/evidencetrail/)** · No account or installation needed. Start with the synthetic examples, or select a CSV that stays in your browser.
 
 ![EvidenceTrail's live browser demo, with audit and reviewer comparison workspaces](docs/images/web-demo.jpg)
 
