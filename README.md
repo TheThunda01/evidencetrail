@@ -1,6 +1,8 @@
 # EvidenceTrail
 
-**A small research tool for checking extraction tables before the next review step.**
+EvidenceTrail helps review teams check what they extracted from source reports and work through disagreements.
+
+[Try the browser demo](https://thethunda01.github.io/evidencetrail/) and choose **Load demo** under **Audit a table**. The sample has 20 synthetic rows and five planted issues. Start with the missing source location in row 6, then choose **Load clean table** to see how the findings change. No account or installation is needed.
 
 Use **Audit a table** to find missing source locations, conflicting status labels, and duplicate record IDs. Each row represents one item extracted from a report.
 
@@ -11,8 +13,6 @@ Use **Compare reviewers** to line up two extraction tables by report and field. 
 **Learn the concepts:** [Studies, reports, missingness, agreement, and evidence certainty](docs/biology-and-concepts.md).
 
 This is an early working prototype, version **0.3.0**. The included examples contain synthetic records. EvidenceTrail checks table structure and consistency; scientific accuracy still requires reviewing the sources.
-
-**[Try the live browser demo](https://thethunda01.github.io/evidencetrail/)** · No account or installation needed. Start with the synthetic examples, or select a CSV that stays in your browser.
 
 ![EvidenceTrail's live browser demo, with audit and reviewer comparison workspaces](docs/images/web-demo.jpg)
 
