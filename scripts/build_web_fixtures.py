@@ -8,7 +8,9 @@ import sys
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
+
 from evidencetrail.audit import REQUIRED_COLUMNS, audit_table
 from evidencetrail.comparison import compare_tables
 from evidencetrail.io import load_table
@@ -42,7 +44,7 @@ def comparison_case(name, left, right):
     }}
 
 
-def main():
+def build_web_fixtures(output_dir: Path) -> None:
     examples = {}
     frames = {}
     for name, filename in [("demo", "demo_records.csv"), ("clean", "clean_records.csv"),
@@ -50,7 +52,9 @@ def main():
         content = (ROOT / "examples" / filename).read_bytes()
         examples[name] = {"filename": filename, "csv": content.decode("utf-8-sig")}
         frames[name] = load_table(filename, content)
-    (ROOT / "docs/web-examples.json").write_text(json.dumps(examples, ensure_ascii=False, indent=2) + "\n")
+    (output_dir / "web-examples.json").write_text(
+        json.dumps(examples, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
     unusual = frames["clean"].iloc[:5].copy()
     unusual.loc[unusual.index[0], "record_id"] = " =1+1 "
@@ -84,8 +88,10 @@ def main():
             comparison_case("missing key", frames["reviewer_a"], missing), comparison_case("empty", empty, empty),
             comparison_case("joint and one-sided blanks", blanks_left, blanks_right)],
     }
-    (ROOT / "docs/web-parity.json").write_text(json.dumps(fixtures, ensure_ascii=False, indent=2) + "\n")
+    (output_dir / "web-parity.json").write_text(
+        json.dumps(fixtures, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":
-    main()
+    build_web_fixtures(ROOT / "docs")

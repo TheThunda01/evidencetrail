@@ -4,15 +4,9 @@ EvidenceTrail helps review teams check what they extracted from source reports a
 
 [Try the browser demo](https://thethunda01.github.io/evidencetrail/) and choose **Load demo** under **Audit a table**. The sample has 20 synthetic rows and five planted issues. Start with the missing source location in row 6, then choose **Load clean table** to see how the findings change. No account or installation is needed.
 
-Use **Audit a table** to find missing source locations, conflicting status labels, and duplicate record IDs. Each row represents one item extracted from a report.
+[Compare two reviewers](#compare-reviewers-and-record-decisions) · [Inspect the example results](#example-results) · [Open the CSV template](examples/extraction_template.csv) · [Run the Python app](#quick-start)
 
-Use **Compare reviewers** to line up two extraction tables by report and field. The coverage chart shows how many rows from each reviewer could be paired. Inspect their answers side by side, record a decision, and download the log before closing the page. If a replacement CSV fails to load in the browser, the current comparison and its decisions stay available.
-
-**New here? [Read the project's background, rationale, and key themes](docs/project-context.md).**
-
-**Learn the concepts:** [Studies, reports, missingness, agreement, and evidence certainty](docs/biology-and-concepts.md).
-
-This is an early working prototype, version **0.3.0**. The included examples contain synthetic records. EvidenceTrail checks table structure and consistency; scientific accuracy still requires reviewing the sources.
+This is an early working prototype, version **0.3.0**. EvidenceTrail checks table structure and consistency. Review the sources to assess scientific accuracy.
 
 ![EvidenceTrail's live browser demo, with audit and reviewer comparison workspaces](docs/images/web-demo.jpg)
 
@@ -142,7 +136,7 @@ The [methods and limitations](docs/methods-and-limitations.md) explain exactly w
 
 ### Compare reviewers and record decisions
 
-Choose **Compare reviewers** and load the reviewer demo: **Load reviewer demo** in each browser panel, or **Demo reviewers** in the Python app. The underlying [reviewer_a.csv](examples/reviewer_a.csv) and [reviewer_b.csv](examples/reviewer_b.csv) contain 19 comparable pairs: 17 agree on answer and evidence status, and two differ. Each table also has one unmatched record. Two matched pairs use different source locations.
+Choose **Compare reviewers** and select **Load reviewer demo** in each browser panel or **Demo reviewers** in the Python app. The synthetic tables [reviewer_a.csv](examples/reviewer_a.csv) and [reviewer_b.csv](examples/reviewer_b.csv) contain 19 comparable pairs. Of these, 17 agree on answer and evidence status, and two differ. Each table also has one unmatched record. Two matched pairs use different source locations.
 
 The summaries answer two questions: how much of each table could be compared, and how often nonblank entries matched.
 
@@ -154,7 +148,7 @@ The exact-match count includes pairs whose compared entries match, even when som
 
 For a matched pair, you can use either reviewer's answer, enter a different answer, or defer the decision. Each saved decision needs a reviewer name or identifier and a reason.
 
-Saving again for the same pair replaces its current decision. Download a copy before clearing the session or leaving the app. The app does not maintain a persistent research database or preserve every earlier decision.
+Saving again for the same pair replaces its current decision. If a replacement CSV fails to load in the browser, the current comparison and its decisions stay available. Download a copy before clearing the session or leaving the app. The app does not maintain a persistent research database or preserve every earlier decision.
 
 Decisions do not alter the source tables or automatically mark their rows as `Verified`. A recorded decision is your documented choice, not source verification performed by the app.
 
@@ -206,7 +200,9 @@ For the browser core, use Node.js 22 or later:
 node --test tests/web-core.test.mjs
 ```
 
-The browser parity tests compare known examples with the Python implementation. They check software behavior, not effectiveness in real reviews. For ways to help, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The Python suite rebuilds the browser examples and expected results in a temporary directory and compares them with `docs/web-examples.json` and `docs/web-parity.json`. The Node.js suite checks the browser logic against those expected results. After an intentional change to the synthetic examples or Python behavior, run `python scripts/build_web_fixtures.py`, inspect both JSON files for changes and rerun both suites.
+
+These tests check the example cases. Effectiveness in real reviews still needs separate evaluation. For ways to help, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Research basis and next steps
 

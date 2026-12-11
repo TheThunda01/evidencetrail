@@ -2,15 +2,30 @@
 
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from evidencetrail.audit import audit_table
 from evidencetrail.io import load_table
+from scripts.build_web_fixtures import build_web_fixtures
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ExampleTests(unittest.TestCase):
+    def test_browser_examples_and_expected_results_are_current(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory)
+            build_web_fixtures(output)
+            for name in ("web-examples.json", "web-parity.json"):
+                with self.subTest(filename=name):
+                    committed = json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
+                    generated = json.loads((output / name).read_text(encoding="utf-8"))
+                    self.assertEqual(
+                        committed, generated,
+                        f"Review changes to docs/{name} after running python scripts/build_web_fixtures.py",
+                    )
+
     def test_demo_matches_five_documented_findings(self):
         content = (ROOT / "examples/demo_records.csv").read_bytes()
         result = audit_table(load_table("demo_records.csv", content))
