@@ -1,0 +1,93 @@
+{
+  "search_date": "2026-12-11",
+  "round": 3,
+  "database": "PubMed",
+  "scope": "Follow-up to the title search in search-log.json. Check how extraction studies account for omitted values and distinguish correct content from source support.",
+  "selection": "Retain general methods or evaluations relevant to the comparison workflow. Track overlaps by PMID. Exclude correspondence specific to a single review from the methods evidence.",
+  "request": {
+    "date_type": "publication",
+    "date_from": "2026/10/21",
+    "date_to": "2026/12/11",
+    "max_results": 20,
+    "max_abstract_chars": 7000,
+    "max_nested_results": 30,
+    "sort": "relevance",
+    "offset": 0,
+    "query": "\"data extraction\"[Title] AND (review*[Title] OR meta-analysis[Title])"
+  },
+  "query_translation": "\"data extraction\"[Title] AND (\"review*\"[Title] OR \"meta-analysis\"[Title]) AND 2026/10/21:2026/12/11[Date - Publication]",
+  "total_count": 4,
+  "returned_count": 4,
+  "offset": 0,
+  "next_offset": null,
+  "has_more": false,
+  "pagination_limited": false,
+  "field_pages": [],
+  "warnings": [],
+  "screened": [
+    {
+      "pmid": "42790183",
+      "title": "Study identification, data extraction, and inter-bout interval classification in a meta-analysis of short-bout accumulated exercise.",
+      "journal": "Complementary therapies in medicine",
+      "publication_date": "2026 Nov",
+      "publication_types": [
+        "Letter"
+      ],
+      "doi": "10.1016/j.ctim.2026.103439",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42790183/",
+      "access": "citation_only",
+      "decision": "previously_screened",
+      "reason": "Previously screened in search-log.json. This letter concerns one exercise meta-analysis. The two records with matching titles have distinct PMIDs and DOIs."
+    },
+    {
+      "pmid": "42863228",
+      "title": "Study identification, data extraction, and inter-bout interval classification in a meta-analysis of short-bout accumulated exercise.",
+      "journal": "Complementary therapies in medicine",
+      "publication_date": "2026 Dec",
+      "publication_types": [
+        "Letter"
+      ],
+      "doi": "10.1016/j.ctim.2026.103437",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42863228/",
+      "access": "citation_only",
+      "decision": "previously_screened",
+      "reason": "Previously screened in search-log.json. This letter concerns one exercise meta-analysis. The two records with matching titles have distinct PMIDs and DOIs."
+    },
+    {
+      "pmid": "43098531",
+      "title": "External Validation of Stateless Large Language Model Data Extraction for Systematic Review Reconstruction.",
+      "journal": "Methods of information in medicine",
+      "publication_date": "2026 Dec 05",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "doi": "10.1055/a-3015-1202",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43098531/",
+      "access": "abstract",
+      "decision": "include",
+      "reason": "Compares exact, supported outputs with both returned claims and an independently defined set of eligible cells."
+    },
+    {
+      "pmid": "43070189",
+      "title": "Request for Clarification of Data Extraction and Credibility Grading in an Umbrella Review of Arboviral Infections in Pregnancy.",
+      "journal": "Reviews in medical virology",
+      "publication_date": "2026 Nov",
+      "publication_types": [
+        "Letter"
+      ],
+      "doi": "10.1002/rmv.70228",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43070189/",
+      "access": "abstract",
+      "decision": "exclude",
+      "reason": "Requests clarification of specific extracted results and grades in one umbrella review. Does not evaluate a general comparison method."
+    }
+  ],
+  "newly_retained_pmids": [
+    "43098531"
+  ],
+  "limitations": [
+    "Only the title query was extended. The date filter uses publication dates, so an earlier search can already include a record assigned to a later issue.",
+    "The retained paper was assessed from the PubMed abstract. The full paper and supplements were not appraised.",
+    "One database and one screening pass. This is a targeted update."
+  ]
+}

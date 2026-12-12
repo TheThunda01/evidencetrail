@@ -1,112 +1,131 @@
 # References and source roles
 
-Checked on 2026-10-20. Author–year citations in the documentation refer to these sources. The [reference audit](reference-audit.json) records the inspected material, claim boundaries, and access limitations. Publication metadata were checked against PubMed or the official issuing body; an abstract-only check is not a full-text appraisal.
+[Extraction workflows](#extraction-workflows) · [Evaluation studies](#evaluation-studies) · [Review guidance](#review-guidance) · [Related software](#related-software) · [Files and hosting](#files-and-hosting)
+
+Updated 11 December 2026. The [methods guide](literature-review.md) connects these sources to specific decisions about comparing tables and checking exports. The [reference audit](reference-audit.json) records access, versions and corrections. The [December search log](search-update-03.json) lists all four records returned by the follow-up search.
 
 ## Research and methodological articles
 
-<a id="pmid-37286149"></a>
-**Roland Brian Büchter et al. (2023).** Systematic reviewers used various approaches to data extraction and expressed several research needs: a survey. *Journal of clinical epidemiology*, 159, 214–224. [DOI: 10.1016/j.jclinepi.2023.05.027](https://doi.org/10.1016/j.jclinepi.2023.05.027). PMID: [37286149](https://pubmed.ncbi.nlm.nih.gov/37286149/).
+The appraisal used article text for Afifi et al. and Kataoka et al. and PubMed abstracts for the other six papers. It did not assess supplementary files. Each result describes the workflow studied in that paper.
 
-Used here: In a self-selected survey of 162 reviewers, spreadsheets and adapted extraction forms were common. Access: abstract. Current appraisal used the PubMed abstract, not the full article or supplements. Survey responses do not represent all review teams.
+### Extraction workflows
+
+<a id="pmid-37286149"></a>
+**Roland Brian Büchter et al. (2023).** Systematic reviewers used various approaches to data extraction and expressed several research needs: a survey. *Journal of Clinical Epidemiology*, 159, 214–224. [DOI 10.1016/j.jclinepi.2023.05.027](https://doi.org/10.1016/j.jclinepi.2023.05.027) · [PubMed 37286149](https://pubmed.ncbi.nlm.nih.gov/37286149/)
+
+Of 162 survey respondents, 83% used spreadsheets and 65% used adapted extraction forms. Respondents volunteered. The survey cannot establish how often all review teams use these approaches.
 
 <a id="pmid-39764599"></a>
-**Lijun Tang et al. (2025).** Effects of double data extraction on errors in evidence synthesis: a crossover, multicenter, investigator-blinded, randomized controlled trial. *Postgraduate medical journal*, 101(1197), 603–611. [DOI: 10.1093/postmj/qgae195](https://doi.org/10.1093/postmj/qgae195). PMID: [39764599](https://pubmed.ncbi.nlm.nih.gov/39764599/).
+**Lijun Tang et al. (2025).** Effects of double data extraction on errors in evidence synthesis: a crossover, multicenter, investigator-blinded, randomized controlled trial. *Postgraduate Medical Journal*, 101(1197), 603–611. [DOI 10.1093/postmj/qgae195](https://doi.org/10.1093/postmj/qgae195) · [PubMed 39764599](https://pubmed.ncbi.nlm.nih.gov/39764599/)
 
-Used here: Cross-checking reduced but did not eliminate errors in the tested binary adverse-outcome extraction task. Access: abstract. Current appraisal used the PubMed abstract, not the full article or supplements. 100 participants; study-level and cell-level error rates have different denominators. No universal error rate follows.
+Cross-checking reduced errors in a binary adverse-outcome task, and some errors remained. The trial included 100 participants. Study-level and cell-level error rates use different denominators.
 
 <a id="pmid-38041161"></a>
-**Mohamed Afifi, Henrik Stryhn, Javier Sanchez (2023).** Data extraction and comparison for complex systematic reviews: a step-by-step guideline and an implementation example using open-source software. *Systematic reviews*, 12(1), 226. [DOI: 10.1186/s13643-023-02322-1](https://doi.org/10.1186/s13643-023-02322-1). PMID: [38041161](https://pubmed.ncbi.nlm.nih.gov/38041161/).
+**Mohamed Afifi, Henrik Stryhn, Javier Sanchez (2023).** Data extraction and comparison for complex systematic reviews: a step-by-step guideline and an implementation example using open-source software. *Systematic Reviews*, 12(1), 226. [DOI 10.1186/s13643-023-02322-1](https://doi.org/10.1186/s13643-023-02322-1) · [PubMed 38041161](https://pubmed.ncbi.nlm.nih.gov/38041161/) · [Article text](https://pmc.ncbi.nlm.nih.gov/articles/PMC10691069/)
 
-Used here: The authors describe a structured extraction, comparison and adjudication workflow with Epi Info and R. Access: abstract. Current appraisal used the PubMed abstract, not the full article or supplements. Methods proposal and worked implementation, not an effectiveness trial of EvidenceTrail.
+Step 10 describes comparing two reviewers’ entries and resolving differences in a workflow using Epi Info and R. A worked methods example cannot establish the accuracy of EvidenceTrail.
+
+### Evaluation studies
+
+<a id="pmid-43098531"></a>
+**Paolo Taffache (2026).** External Validation of Stateless Large Language Model Data Extraction for Systematic Review Reconstruction. *Methods of Information in Medicine*, 5 December 2026, online ahead of print. [DOI 10.1055/a-3015-1202](https://doi.org/10.1055/a-3015-1202) · [PubMed 43098531](https://pubmed.ncbi.nlm.nih.gov/43098531/)
+
+In a fixed set of 15 trial reports, 821 entries met both the exact content and source support criteria. That is 91.53% of 897 returned positive claims and 49.55% of 1,657 evaluable cells. The authors reported completeness separately as 54.13%. The tested extraction method used one fixed corpus. These figures cannot estimate accuracy, completeness or reviewer agreement in EvidenceTrail.
 
 <a id="pmid-41183336"></a>
-**Gerald Gartlehner et al. (2025).** Artificial Intelligence-Assisted Data Extraction With a Large Language Model: A Study Within Reviews. *Annals of internal medicine*, 178(12), 1763–1771. [DOI: 10.7326/ANNALS-25-00739](https://doi.org/10.7326/ANNALS-25-00739). PMID: [41183336](https://pubmed.ncbi.nlm.nih.gov/41183336/).
+**Gerald Gartlehner et al. (2025).** Artificial Intelligence-Assisted Data Extraction With a Large Language Model: A Study Within Reviews. *Annals of Internal Medicine*, 178(12), 1763–1771. [DOI 10.7326/ANNALS-25-00739](https://doi.org/10.7326/ANNALS-25-00739) · [PubMed 41183336](https://pubmed.ncbi.nlm.nih.gov/41183336/)
 
-Used here: The evaluated AI-assisted workflow retained human verification; omissions remained an error category. Access: abstract. Current appraisal used the PubMed abstract, not the full article or supplements. Six reviews, 63 studies and particular models; shared errors may escape disagreement-only adjudication. Historical review records its own access level.
-
-<a id="pmid-41396533"></a>
-**Thorben Jansen et al. (2025).** Data extraction by generative artificial intelligence: Assessing determinants of accuracy using human-extracted data from systematic review databases. *Psychological bulletin*, 151(10), 1280–1306. [DOI: 10.1037/bul0000501](https://doi.org/10.1037/bul0000501). PMID: [41396533](https://pubmed.ncbi.nlm.nih.gov/41396533/).
-
-Used here: Accuracy varied by extraction variable; detailed definitions were associated with higher accuracy. Access: abstract. Current appraisal used the PubMed abstract, not the full article or supplements. Association is not a causal test of this interface; reference data were human-extracted.
-
-<a id="pmid-38895747"></a>
-**Amanda Konet et al. (2024).** Performance of two large language models for data extraction in evidence synthesis. *Research synthesis methods*, 15(5), 818–824. [DOI: 10.1002/jrsm.1732](https://doi.org/10.1002/jrsm.1732). PMID: [38895747](https://pubmed.ncbi.nlm.nih.gov/38895747/).
-
-Used here: PDF parsing and the supplied input affected extraction results in a ten-article model comparison. Access: abstract. Current appraisal used the PubMed abstract, not the full article or supplements. Small historical model comparison; training-data overlap was unknown.
+Missed items were the most frequent error in both approaches across six reviews, 63 studies and 9,341 data elements. A person checked the automated extractions. The authors noted judgment in classifying errors. These estimates apply to the approaches they tested.
 
 <a id="pmid-41626895"></a>
-**Yuki Kataoka et al. (2026).** Automating the data extraction process for systematic reviews using GPT-4o and o3. *Research synthesis methods*, 17(1), 42–62. [DOI: 10.1017/rsm.2025.10030](https://doi.org/10.1017/rsm.2025.10030). PMID: [41626895](https://pubmed.ncbi.nlm.nih.gov/41626895/).
+**Yuki Kataoka et al. (2026).** Automating the data extraction process for systematic reviews using GPT-4o and o3. *Research Synthesis Methods*, 17(1), 42–62. [DOI 10.1017/rsm.2025.10030](https://doi.org/10.1017/rsm.2025.10030) · [PubMed 41626895](https://pubmed.ncbi.nlm.nih.gov/41626895/) · [Article text](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823200/)
 
-Used here: Performance varied with variable type and evaluation dataset. Access: abstract. Current appraisal used the PubMed abstract, not the full article or supplements. Small later evaluations; external-set performance after method adjustment is not an untouched external test. Historical partial full-text access is preserved separately.
+The authors report different results by variable type and dataset. Table 5 compares the original and modified batch methods on Dataset 3. The authors changed the method for Dataset 3. The revised result cannot serve as a test of an unchanged method on unseen data.
+
+<a id="pmid-41396533"></a>
+**Thorben Jansen et al. (2025).** Data extraction by generative artificial intelligence: Assessing determinants of accuracy using human-extracted data from systematic review databases. *Psychological Bulletin*, 151(10), 1280–1306. [DOI 10.1037/bul0000501](https://doi.org/10.1037/bul0000501) · [PubMed 41396533](https://pubmed.ncbi.nlm.nih.gov/41396533/)
+
+Accuracy varied by variable. More detailed definitions were associated with higher accuracy. The study used human reference extractions. The association does not establish causality.
+
+<a id="pmid-38895747"></a>
+**Amanda Konet et al. (2024).** Performance of two large language models for data extraction in evidence synthesis. *Research Synthesis Methods*, 15(5), 818–824. [DOI 10.1002/jrsm.1732](https://doi.org/10.1002/jrsm.1732) · [PubMed 38895747](https://pubmed.ncbi.nlm.nih.gov/38895747/)
+
+Document parsing and the supplied input affected results in a ten-article model comparison. The comparison was small and training-data overlap was unknown.
 
 ## Guidance, standards, and software
 
+### Review guidance
+
 <a id="cochrane-05"></a>
-**Li T, Higgins JPT, Deeks JJ (2024).** [Chapter 5: Collecting data](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05). 6.5. Official source; accessed 2026-10-20.
+**[Chapter 5: Collecting data](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05)** · Li T, Higgins JP, Deeks JJ (2024) · Handbook v6.5
 
-Used here: Studies and reports are distinct; extraction should retain their relationships. Structured, piloted forms and planned handling of disagreements support transparent extraction. Chapter last updated October 2019; handbook citation is version 6.5 (2024). Guidance does not evaluate either project.
-
-<a id="cochrane-14"></a>
-**Schünemann HJ et al. (2024).** [Chapter 14: Completing Summary of findings tables and grading the certainty of the evidence](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14). 6.5. Official source; accessed 2026-10-20.
-
-Used here: GRADE evaluates certainty by outcome across a body of evidence; populated cells do not establish certainty. Chapter last updated August 2023; guidance is for intervention evidence, not a software quality score.
+Link reports to studies, pilot the form and plan how reviewers will resolve differences. Chapter updated October 2019, cited in Handbook version 6.5 (2024).
 
 <a id="jbi-2024"></a>
-**Aromataris E, Lockwood C, Porritt K, Pilla B, Jordan Z, editors (2024).** [JBI Manual for Evidence Synthesis](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf). March 2024. Official source; accessed 2026-10-20.
+**[JBI Manual for Evidence Synthesis](https://jbi-global-wiki.refined.site/download/attachments/355599504/JBI%20Manual%20for%20Evidence%20Synthesis%202024.pdf)** · Aromataris E, Lockwood C, Porritt K, Pilla B, Jordan Z, editors (2024) · March 2024
 
-Used here: Section 10.2.7 recommends trying scoping-review charting forms on two or three sources with at least two team members; transparent alternatives may be considered. March 2024 PDF, printed page 170 (zero-based PDF page 169); later online chapter numbering differs. Only relevant sections were inspected.
+Section 10.2.7 recommends testing a scoping review form on two or three sources with at least two team members and allows transparent alternatives. March 2024 edition, printed page 170. Section numbers can change between editions.
+
+<a id="cochrane-14"></a>
+**[Chapter 14: Completing Summary of findings tables and grading the certainty of the evidence](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14)** · Schünemann HJ et al. (2024) · Handbook v6.5
+
+GRADE assesses certainty for each outcome across a body of evidence. Chapter updated August 2023. A count of completed fields cannot establish certainty.
+
+### Related software
 
 <a id="covidence-extraction-1"></a>
-**Covidence (2026).** [How to do comparison and consensus in Extraction 1](https://support.covidence.org/en/help/comparison-and-consensus). Updated 2026-08-16. Official source; accessed 2026-10-20.
+**[How to do comparison and consensus in Extraction 1](https://support.covidence.org/en/help/comparison-and-consensus)** · Covidence (2026) · Updated 2026-08-16
 
-Used here: Documents dual-reviewer comparison and consensus handling. Product documentation, not comparative effectiveness evidence.
+In Extraction 1, blank fields or different entries require a consensus decision. These instructions apply to Extraction 1.
 
 <a id="covidence-extraction-2"></a>
-**Covidence (2026).** [How to do comparison and consensus in Extraction 2](https://support.covidence.org/help/consensus-9831e0af). Updated 2026-08-14. Official source; accessed 2026-10-20.
+**[How to do comparison and consensus in Extraction 2](https://support.covidence.org/help/consensus-9831e0af)** · Covidence (2026) · Updated 2026-08-14
 
-Used here: Documents separate reviewer forms, conflict display and final decisions. Product documentation; both reviewers leaving a field blank does not raise a conflict.
+In Extraction 2, when both reviewers leave a field blank, the software raises no conflict. These instructions apply to Extraction 2. A shared blank can still merit review.
 
 <a id="redcap"></a>
-**REDCap Consortium (date not specified).** [REDCap software](https://projectredcap.org/software/). Official source; accessed 2026-10-20.
+**[REDCap software](https://projectredcap.org/software/)** · REDCap Consortium
 
-Used here: REDCap supports data dictionaries, online surveys and databases. Feature descriptions are vendor documentation, not evidence of benefit from EvidenceTrail.
+REDCap supports data dictionaries, online surveys and databases. Features depend on the implementation.
 
 <a id="epi-info"></a>
-**Centers for Disease Control and Prevention (2025).** [Epi Info product notice](https://www.cdc.gov/epiinfo/index.html). Official source; accessed 2026-10-20.
+**[Epi Info product notice](https://www.cdc.gov/epiinfo/index.html)** · Centers for Disease Control and Prevention (2025)
 
-Used here: CDC reports that Epi Info product development and technical assistance ended in September 2025. Historical methods example is retained; this is not a current support recommendation.
+CDC reports that Epi Info product development and technical assistance ended in September 2025. The example in Afifi et al. describes a historical workflow.
 
 <a id="asreview-repository"></a>
-**ASReview developers (date not specified).** [ASReview LAB repository](https://github.com/asreview/asreview). README accessed 2026-10-20. Official source; accessed 2026-10-20.
+**[ASReview LAB repository](https://github.com/asreview/asreview)** · ASReview developers · Version 3
 
-Used here: The project implements model-assisted prioritization using human screening labels. Repository README advertised version 3 when checked; the cited 2025 paper evaluates version 2. No code or performance is transferred to these projects.
+ASReview uses human screening labels to prioritize records. Screening order is separate from the comparison of extracted values.
 
 <a id="revtools"></a>
-**Westgate MJ and contributors (date not specified).** [revtools: Tools to support research synthesis in R](https://github.com/mjwestgate/revtools). Official source; accessed 2026-10-20.
+**[revtools: Tools to support research synthesis in R](https://github.com/mjwestgate/revtools)** · Westgate MJ and contributors
 
-Used here: Repository identifies the project as research-synthesis tools in R. Repository body did not expose detailed feature documentation in this retrieval; detailed import/screening claims are therefore not retained as verified current features.
+The project describes importing, deduplicating and interactively displaying bibliographic records in R. The README describes version 0.4.1.
 
 <a id="revman"></a>
-**Cochrane (date not specified).** [RevMan](https://www.cochrane.org/products-and-services/review-writing-software). Official source; accessed 2026-10-20.
+**[RevMan](https://www.cochrane.org/products-and-services/review-writing-software)** · Cochrane
 
-Used here: Cochrane describes study-data management, analysis and reporting features. Product description does not establish comparative effectiveness.
+Cochrane describes study-data management, analysis and reporting features. The product page describes its features without comparing outcomes against EvidenceTrail.
+
+### Files and hosting
 
 <a id="rfc8493"></a>
-**Kunze J, Littman J, Madden E, Scancella J, Adams C (2018).** [The BagIt File Packaging Format (V1.0)](https://www.rfc-editor.org/rfc/rfc8493). RFC 8493. Official source; accessed 2026-10-20.
+**[The BagIt File Packaging Format (V1.0)](https://www.rfc-editor.org/rfc/rfc8493)** · Kunze J, Littman J, Madden E, Scancella J, Adams C (2018) · RFC 8493
 
-Used here: Manifests support checking payload integrity; section 5.4 explicitly excludes protection against active attacks. Informational specification; EvidenceTrail uses a custom manifest and does not implement BagIt.
+Section 5.4 distinguishes integrity checks with manifests from protection against deliberate changes. EvidenceTrail uses a custom ZIP manifest. It does not implement BagIt.
 
 <a id="python-hashlib"></a>
-**Python Software Foundation (date not specified).** [hashlib — Secure hashes and message digests](https://docs.python.org/3.12/library/hashlib.html). Python 3.12 documentation. Official source; accessed 2026-10-20.
+**[hashlib — Secure hashes and message digests](https://docs.python.org/3.12/library/hashlib.html)** · Python Software Foundation · Python 3.12 documentation
 
-Used here: SHA-256 hashes byte inputs and can emit hexadecimal digests. Hashing is not encryption, authentication or scientific validation.
+SHA-256 hashes byte inputs and can emit hexadecimal digests. A digest alone cannot identify the sender or establish the accuracy of a file’s contents.
 
 <a id="github-pages-privacy"></a>
-**GitHub (date not specified).** [What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Official source; accessed 2026-10-20.
+**[What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)** · GitHub
 
-Used here: GitHub Pages logs visitor IP addresses even without sign-in. Selected table contents staying in browser memory does not mean the host receives no page requests.
+GitHub Pages logs visitor IP addresses even without sign-in. The host receives page requests even when selected CSV files remain in browser memory.
 
 <a id="github-pages-publishing"></a>
-**GitHub (date not specified).** [Configuring a publishing source for your GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Official source; accessed 2026-10-20.
+**[Configuring a publishing source for your GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)** · GitHub
 
-Used here: Pages supports branch publishing from the root or docs folder. Instructions depend on repository permissions and settings; no deployment was performed in this review.
+A branch can publish from its root or its docs folder. The publishing source and branch depend on repository settings and permissions.

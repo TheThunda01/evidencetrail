@@ -1,10 +1,10 @@
-# EvidenceTrail: background and purpose
+# Why compare extraction tables?
 
-Terminology: [glossary](glossary.md). For assumptions and their limits, see [assumptions](assumptions.md).
+[Glossary](glossary.md) · [Assumptions](assumptions.md) · [Methods and evidence](literature-review.md)
 
 ## Where this fits
 
-[Review Compass](https://github.com/TheThunda01/review-compass) addresses the earlier task of making a review question and search plan explicit. EvidenceTrail addresses checks on extraction records. They are complementary demonstrations in the portfolio; no automatic transfer between them or validated combined review workflow is implemented. Return to the [portfolio guide](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md).
+Use [Review Compass](https://github.com/TheThunda01/review-compass) to plan a review question and search. EvidenceTrail works with the tables a team prepares after reading the reports. The two tools do not transfer data to one another. Both appear in the [project guide](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md).
 
 ## The question behind the project
 
@@ -14,9 +14,9 @@ An extraction spreadsheet can look complete yet contain missing source locations
 
 ## Why build it?
 
-The [Li et al. (2024): Cochrane Handbook's chapter on collecting data](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05) discusses piloting extraction forms, independent extraction, and planning how disagreements will be resolved. [Afifi et al. (2023): Afifi and colleagues' methods paper](https://doi.org/10.1186/s13643-023-02322-1) describes practical steps for defining, comparing, and adjudicating extraction records. These sources motivate the workflow; neither evaluates EvidenceTrail or establishes that it improves review outcomes.
+The [Cochrane Handbook, chapter 5](references.md#cochrane-05), discusses piloting forms, extracting data independently and planning how to resolve disagreements. [Afifi et al. (2023)](references.md#pmid-38041161) show how a team can define, compare and adjudicate extraction records. The [methods guide](literature-review.md) explains which parts of those workflows the app supports.
 
-The design starts with a familiar tool: a spreadsheet. Researchers can map their existing column names, inspect findings, and export a record of what needs attention without replacing their whole review process.
+In a [survey of 162 reviewers](references.md#pmid-37286149), 83% reported using spreadsheets. Researchers can map their column names, inspect findings and export records that need attention.
 
 ## What it does
 
@@ -27,12 +27,12 @@ The design starts with a familiar tool: a spreadsheet. Researchers can map their
 
 The browser version processes CSV files locally in the browser. The Python app also accepts Excel and provides an audit bundle. Both use temporary working state; the included examples are synthetic.
 
-## Why it matters—and what it cannot tell us
+## What still needs a source check
 
 EvidenceTrail aims to help reviewers find a flagged record, understand the problem, check the source, and document their decision.
 
 Matching text can still be wrong, and different wording can mean the same thing. A clean audit, a high agreement rate, or a row marked `Verified` does not establish scientific accuracy. Claims of fewer extraction errors or faster reviews would require a separate evaluation.
 
-**Key themes:** transparent assumptions, explicit denominators, careful handling of missing information, human judgment, and reproducible records.
+If both reviewers leave out the same field, the comparison cannot flag it. The [worked example](reviewer-workflow.md#what-if-both-reviewers-omit-a-field) shows how to catch that omission using a separate list of planned fields.
 
 Start with the [synthetic examples](../README.md#compare-reviewers-and-record-decisions), then read the [methods and limitations](methods-and-limitations.md) before adapting the workflow.

@@ -71,7 +71,7 @@ For comparison, represent each distinct question or outcome with an unambiguous 
 | --- | --- |
 | `Agreement` | Both `value` and `evidence_status` match after trimming surrounding whitespace. |
 | `Difference` | At least one of those two fields differs. |
-| `Left only` / `Right only` | A usable key appears only in the first / second table. |
+| `Left only` / `Right only` | A usable key appears only in the first or second table. The browser displays `First only` and `Second only`. Exports retain `Left only` and `Right only`. |
 | `locator_diff` | Matched rows have different `source_locator` text, independently of their agreement status. |
 | Blocked row | A missing or ambiguous key prevents safe pairing. |
 

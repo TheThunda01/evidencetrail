@@ -141,7 +141,7 @@ def show_audit() -> None:
         st.write("Data errors indicate an identifier or category that needs correction. Review flags identify missing supporting information or a recorded disagreement. Pending review is counted separately; it does not itself create a finding.")
         st.write("Not reported, Unclear, Explicitly absent, and Not applicable describe different evidence states. The app preserves those categories and never chooses one for you.")
         st.subheader("Data handling and limits")
-        st.write("The app does not open source links, read articles, or send records to an AI service. It processes files in the running session without deliberately saving uploads to disk or an application cache. A hosting provider or administrator may still have access to runtime data.")
+        st.write("The app processes uploads on the computer running this session. It does not follow source links, read articles or save uploads to an application cache. If you use a hosted instance, its administrators may have access to the files during processing.")
         st.caption("See the repository's data dictionary and methods notes for the complete input contract, checks, and limitations.")
 
 
@@ -163,9 +163,9 @@ def show_comparison() -> None:
         st.session_state["active_comparison"] = identity
         st.session_state["decision_log"] = {}
     counts = comparison.summary
-    for column, label, value in zip(st.columns(4), ["Comparable pairs", "Exact matches", "Differences", "Unmatched records"], [counts["comparable_pairs"], counts["agreements"], counts["differences"], counts["left_only"] + counts["right_only"]]):
+    for column, label, value in zip(st.columns(4), ["Comparable pairs", "Agreements", "Differences", "Unmatched records"], [counts["comparable_pairs"], counts["agreements"], counts["differences"], counts["left_only"] + counts["right_only"]]):
         column.metric(label, value)
-    st.caption("Records match on report ID and extraction field. Exact matches compare the value and evidence status, ignoring surrounding whitespace. Source-location differences are shown separately. Agreement does not establish accuracy.")
+    st.caption("Rows pair by report ID and field. Agreements match on value and evidence status after trimming outer whitespace. Source locations are compared separately. A row missing from both files cannot appear as a difference. Check each report against the fields in your extraction form.")
     if counts["blocked_rows"]:
         st.warning(f"{counts['blocked_rows']} source rows were excluded because a match key was missing or duplicated. A unique counterpart is also excluded when the other reviewer has a duplicate key.")
         with st.expander("Rows that need correction before comparison", expanded=True):
@@ -187,7 +187,9 @@ def show_comparison() -> None:
     st.caption("The full comparison includes unmatched records. Excluded rows are provided separately above.")
 
     with st.expander("Pairing coverage and nonblank agreement", expanded=True):
-        st.caption("Coverage uses all submitted rows as its denominator, including rows blocked by missing or duplicated keys. Blank cells are reported separately from agreement on nonblank text.")
+        st.caption("Coverage counts every submitted row, including rows blocked by a missing or duplicate key. The field rates below count blanks separately.")
+        with st.popover("Can both reviewers miss the same field?"):
+            st.write("Suppose your form asks for setting, year and study design. Both reviewers enter the same setting and year but skip the design. Each file has 2 of 2 rows paired (100%), yet only 2 of the 3 planned fields are present. Check the report before filling the gap.")
         coverage = pd.DataFrame([{
             "Reviewer": "First" if item["reviewer"] == "left" else "Second",
             "Matched / submitted": f"{item['matched_rows']} / {item['input_rows']}",
@@ -203,7 +205,7 @@ def show_comparison() -> None:
             "Both blank": item["both_blank"],
         } for item in comparison.metrics["fields"]])
         st.dataframe(agreement, hide_index=True, width="stretch")
-        st.caption("Exact matches above can include jointly blank cells. These field rates describe recorded text, not extraction accuracy or reviewer reliability. A blank value may be appropriate for Not reported or Not applicable. There is no meaningful rate when its denominator is zero.")
+        st.caption("Agreements can include jointly blank cells. A blank value may be appropriate for Not reported or Not applicable. Each field rate is undefined if no pairs have text on both sides. Matching text alone cannot establish accuracy or reviewer reliability.")
         metrics_export = {
             "format": "EvidenceTrail comparison metrics", "format_version": 1,
             "application_version": __version__, "comparison_id": identity,

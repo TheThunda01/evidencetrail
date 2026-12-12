@@ -41,11 +41,15 @@ function table(parent, rows, columns, empty = 'No records to display.') {
   for (const row of rows.slice(0, 200)) {
     const tr = body.insertRow();
     tr.setAttribute('role', 'row');
-    for (const [key, label] of columns) {
+    for (const [key, label, renderCell] of columns) {
       const td = tr.insertCell();
       td.setAttribute('role', 'cell');
       const mobileLabel = node('span', label, 'mobile-label');
       mobileLabel.setAttribute('aria-hidden', 'true');
+      if (renderCell) {
+        append(td, mobileLabel, renderCell(row));
+        continue;
+      }
       const value = safeText(row[key]);
       const style = ['severity', 'status'].includes(key) ? `tag ${value.toLowerCase().replaceAll(' ', '-')}` : '';
       append(td, mobileLabel, node('span', value, style));
@@ -160,17 +164,65 @@ function renderComparison() {
   append(panel,columns,node('p','Matching ignores outer whitespace, preserves case, and compares values and evidence statuses exactly. Duplicate key groups and their counterparts are excluded; they are never automatically paired.','notice info'),run,output);
   if(current.result) renderComparisonResults(output);
 }
+function reviewerCell(pair, side) {
+  if (pair[side + '_row'] === null) return node('em', 'No row', 'missing');
+  const answer = pair[side + '_value'];
+  const content = node('span', '', 'review-entry');
+  const status = pair[side + '_evidence_status'];
+  const locator = pair[side + '_source_locator'];
+  append(content,
+    answer ? node('span', answer, 'answer') : node('em', 'Blank value', 'missing'),
+    node('span', status || 'Blank evidence status', 'entry-detail'),
+    node('span', locator ? 'Source: ' + locator : 'No source locator', 'entry-detail'),
+  );
+  return content;
+}
+
+function comparisonCell(pair) {
+  const label = {'Left only': 'First only', 'Right only': 'Second only'}[pair.status] || pair.status;
+  const style = pair.status === 'Agreement' ? 'tag' : 'tag review';
+  const summary = append(node('span', '', 'review-entry'), node('span', label, style));
+  if (pair.different_fields) {
+    const fields = pair.different_fields.split(', ');
+    const reason = fields.length > 1 ? 'Value and evidence status differ' : (fields[0] === 'value' ? 'Values differ' : 'Evidence statuses differ');
+    summary.append(node('span', reason, 'entry-detail'));
+  }
+  if (pair.locator_diff) summary.append(node('span', 'Source locations differ', 'entry-change'));
+  return summary;
+}
+
 function renderComparisonResults(parent) {
   parent.replaceChildren();parent.className='results';const result=state.comparison.result;
-  heading(parent,'2','Review agreements and differences','Agreement refers to the extracted value and evidence status. A locator change is shown separately; matching values do not prove matching source support.');
+  heading(parent,'2','Review agreements and differences','Agreements match on value and evidence status. Source locations are compared separately. A row missing from both files cannot appear as a difference. Check each report against the fields in your extraction form.');
   const counts=result.summary;metrics(parent,[['Comparable pairs',counts.comparable_pairs],['Agreements',counts.agreements],['Differences',counts.differences],['First only',counts.left_only],['Second only',counts.right_only],['Blocked rows',counts.blocked_rows]]);
   const filter=select([['all','All comparison records'],['differences','Differences only'],['unmatched','Unmatched records'],['locators','Source locator changes']],'all');const filterField=field('Show records',filter);filterField.className+=' filter-field';const pairs=node('div');
-  function showPairs() {pairs.replaceChildren();const rows=result.pairs.filter(pair=>filter.value==='all'||filter.value==='differences'&&pair.status==='Difference'||filter.value==='unmatched'&&['Left only','Right only'].includes(pair.status)||filter.value==='locators'&&pair.locator_diff);table(pairs,rows.map(pair=>({...pair,locator_change:pair.locator_diff?'Changed':''})),[['report_id','Report ID'],['field','Field'],['status','Comparison'],['left_value','First value'],['right_value','Second value'],['left_evidence_status','First evidence status'],['right_evidence_status','Second evidence status'],['left_source_locator','First locator'],['right_source_locator','Second locator'],['locator_change','Locator change']],'No records match this filter.');}
+  function showPairs() {
+    pairs.replaceChildren();
+    const rows = result.pairs.filter(pair => {
+      switch (filter.value) {
+        case 'differences': return pair.status === 'Difference';
+        case 'unmatched': return ['Left only', 'Right only'].includes(pair.status);
+        case 'locators': return pair.locator_diff;
+        default: return true;
+      }
+    });
+    table(pairs, rows, [
+      ['field', 'Report and field', pair => append(node('span', '', 'review-entry'),
+        node('strong', pair.field), node('span', pair.report_id, 'entry-detail'))],
+      ['status', 'Comparison', comparisonCell],
+      ['left_value', 'First reviewer', pair => reviewerCell(pair, 'left')],
+      ['right_value', 'Second reviewer', pair => reviewerCell(pair, 'right')],
+    ], 'No records match this filter.');
+  }
+  pairs.className = 'comparison-pairs';
   filter.addEventListener('change',showPairs);append(parent,filterField,pairs);showPairs();
   if(result.issues.length) {append(parent,node('h3','Rows excluded from matching'),node('p','Correct incomplete or duplicated keys in the source tables before comparing these records. Blocked rows are not counted as unmatched.','help'));table(parent,result.issues.map(issue=>({...issue,side:issue.side==='left'?'First reviewer':'Second reviewer'})),[['side','Reviewer'],['row_numbers','Spreadsheet rows'],['reason','Reason'],['key','Matching key']]);}
   const provenance=comparisonProvenance();append(parent,append(node('div','','actions'),button('Download comparison CSV',()=>download('evidencetrail-comparison.csv',csvExport(result.pairs,COMPARISON_COLUMNS))),button('Download comparison JSON',()=>jsonDownload('evidencetrail-comparison.json',{format:'EvidenceTrail browser comparison',format_version:1,generated_at:new Date().toISOString(),provenance,interpretation:'Exact agreement is not source verification. Ambiguous keys are excluded.',...result}))));
   const details=node('details','','details-box');details.open=true;
-  append(details,node('summary','Pairing coverage and nonblank agreement'),node('p','Coverage uses all submitted rows, including rows blocked by missing or duplicated keys. Blank cells are counted separately from agreement on nonblank text.','help'));
+  append(details,node('summary','Pairing coverage and nonblank agreement'),node('p','Coverage counts every submitted row, including rows blocked by a missing or duplicate key. The field rates below count blanks separately.','help'));
+  const omissions = node('details', '', 'details-box');
+  append(omissions, node('summary', 'Can both reviewers miss the same field?'), node('p', 'Suppose your form asks for setting, year and study design. Both reviewers enter the same setting and year but skip the design. Each file has 2 of 2 rows paired (100%), yet only 2 of the 3 planned fields are present. Check the report before filling the gap.', 'help'));
+  details.append(omissions);
   const percent=value=>value===null?'Undefined':`${(100*value).toFixed(1)}%`;
   const coverage = node('figure', '', 'pairing-coverage');
   append(coverage, node('figcaption', 'How many submitted rows could be paired?'));
@@ -193,7 +245,7 @@ function renderComparisonResults(parent) {
   }
   details.append(coverage);
   table(details,result.metrics.fields.map(item=>({...item,exact_nonblank:`${item.exact_matches_both_nonblank} / ${item.both_nonblank}`,agreement:percent(item.agreement_fraction_both_nonblank)})),[['field','Compared field'],['exact_nonblank','Exact / both nonblank'],['agreement','Nonblank agreement'],['left_blank_only','First blank only'],['right_blank_only','Second blank only'],['both_blank','Both blank']]);
-  append(details,node('p','Raw exact matches can include jointly blank cells. These field rates describe recorded text, not extraction accuracy or reviewer reliability. A blank value may be appropriate for Not reported or Not applicable. An empty denominator gives an undefined rate.','help'),button('Download comparison metrics JSON',()=>jsonDownload('evidencetrail-comparison-metrics.json',{format:'EvidenceTrail comparison metrics',format_version:1,application_version:APP_VERSION,provenance,interpretation:'Descriptive input coverage and nonblank exact-text agreement; not source verification or reviewer reliability.',metrics:result.metrics})));
+  append(details,node('p','Agreements can include jointly blank cells. A blank value may be appropriate for Not reported or Not applicable. Each field rate is undefined if no pairs have text on both sides. Matching text alone cannot establish accuracy or reviewer reliability.','help'),button('Download comparison metrics JSON',()=>jsonDownload('evidencetrail-comparison-metrics.json',{format:'EvidenceTrail comparison metrics',format_version:1,application_version:APP_VERSION,provenance,interpretation:'Descriptive input coverage and nonblank exact-text agreement; not source verification or reviewer reliability.',metrics:result.metrics})));
   parent.append(details);
   renderDecisions(parent);
 }

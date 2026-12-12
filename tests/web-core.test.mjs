@@ -31,6 +31,19 @@ for (const item of fixtures.comparison_cases) {
   });
 }
 
+test("Full pairing cannot detect a field omitted by both reviewers", () => {
+  const planned = ['setting', 'year', 'study design'];
+  const rows = [record(), record({record_id: 'R2', field: 'year', value: '2020'})];
+  const other = rows.map((row, i) => ({...row, record_id: 'B' + (i + 1)}));
+  const result = compare(table(rows), table(other));
+
+  assert.deepEqual(result.metrics.pairing.map(side => side.coverage_fraction), [1, 1]);
+  assert.equal(result.summary.agreements, 2);
+  assert.equal(result.summary.differences, 0);
+  const submitted = new Set(result.pairs.map(pair => pair.field));
+  assert.deepEqual(planned.filter(field => !submitted.has(field)), ['study design']);
+});
+
 test("Pairing coverage includes blocked and unmatched input rows", () => {
   const first = table([record({report_id:'P1'}), record({report_id:'P2'}),
     record({report_id:'P3'}), record({report_id:'P3'})]);

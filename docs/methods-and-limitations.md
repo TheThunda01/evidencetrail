@@ -78,7 +78,7 @@ Pairing coverage is calculated separately for each submitted table: the number o
 \text{Pairing coverage}=\frac{\text{matched rows}}{\text{submitted rows on that side}}
 ```
 
-A table with no rows has an undefined rate, represented as `null` in JSON. Coverage describes which submitted rows could be compared; it does not measure how completely either reviewer searched a source.
+An empty table has an undefined rate, represented as `null` in JSON. Coverage describes which submitted rows could be compared. If both reviewers skip the same field, it is absent from both denominators. Check [the planned fields separately](reviewer-workflow.md#what-if-both-reviewers-omit-a-field) to find shared omissions.
 
 Nonblank agreement is calculated separately for each compared column, currently `value` and `evidence_status`. Among matched keys, the denominator is the number of pairs with nonblank text on both sides, and the numerator is the number of those pairs with identical trimmed text.
 
@@ -149,7 +149,7 @@ Keep audit and decision outputs together with the exact input versions, the Evid
 
 Automated checks use small, known inputs to exercise the audit rules. Browser parity tests compare defined examples against the Python implementation. These checks verify software behavior under those conditions; they are not a scientific validation study or a substitute for researcher review.
 
-The [research review](research-review-2026-10-13.md) documents the evidence and guidance behind these priorities, existing alternatives, and a proposed user pilot. It is not an exhaustive review, and it does not establish that EvidenceTrail reduces extraction errors or workload.
+The [methods guide](literature-review.md) links each check to its supporting evidence and limits. The [October review](research-review-2026-10-13.md) describes alternative tools and a proposed user pilot. A separate evaluation would be needed to establish any reduction in errors or workload.
 
 ## Choosing a next action
 

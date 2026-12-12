@@ -35,6 +35,18 @@
 .results h2:focus, .table-wrap:focus-visible { outline: 2px solid #14674b; outline-offset: 3px; }
 .mobile-label { display: none; }
 
+.comparison-pairs table { table-layout: fixed; font-size: .87rem; }
+.review-entry { display: flex; flex-direction: column; align-items: flex-start; gap: .24rem; }
+.review-entry > * { max-width: 100%; overflow-wrap: anywhere; }
+.review-entry .answer { white-space: pre-wrap; }
+.entry-detail, .entry-change, .comparison-pairs .missing { color: #476052; font-size: .8rem; }
+.entry-change { color: var(--amber); font-weight: 650; }
+
+@media (min-width: 721px) {
+  .comparison-pairs th:first-child { width: 22%; }
+  .comparison-pairs th:nth-child(2) { width: 20%; }
+}
+
 @media (max-width: 720px) {
   .hero { padding: 24px 0; }
   .demo-action:not([hidden]) { flex-direction: column; align-items: stretch; padding: 16px; }

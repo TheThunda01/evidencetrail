@@ -27,6 +27,18 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(result.summary, {"comparable_pairs": 3, "agreements": 1, "differences": 2,
                                           "left_only": 0, "right_only": 0, "blocked_rows": 0})
 
+    def test_full_pairing_cannot_detect_a_field_omitted_by_both_reviewers(self):
+        planned = {"setting", "year", "study design"}
+        first = pd.DataFrame([row(), row(record_id="L-2", field="year", value="2020")])
+        second = first.assign(record_id=["R-1", "R-2"])
+
+        result = compare_tables(first, second)
+
+        self.assertEqual([side["coverage_fraction"] for side in result.metrics["pairing"]], [1, 1])
+        self.assertEqual(result.summary["agreements"], 2)
+        self.assertEqual(result.summary["differences"], 0)
+        self.assertEqual(planned - set(result.pairs["field"]), {"study design"})
+
     def test_source_only_difference_is_separate_from_field_agreement(self):
         result = compare_tables(pd.DataFrame([row()]), pd.DataFrame([row(source_locator="Table 2")]))
         self.assertEqual(result.pairs.iloc[0]["status"], "Agreement")

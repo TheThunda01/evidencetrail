@@ -32,9 +32,9 @@ EvidenceTrail neither calculates effects nor performs meta-analysis, risk-of-bia
 
 Two reviewers can copy the same incorrect number. They can also record equivalent answers using different wording. EvidenceTrail compares trimmed text, preserving case and internal spacing; it does not judge semantic equivalence.
 
-For each compared column, nonblank agreement uses matched pairs with text on both sides as its denominator. The summary counts blank pairs separately. Pairing coverage uses all submitted rows, including blocked rows, so excluding a record does not remove it from that denominator.
+For each compared column, nonblank agreement uses matched pairs with text on both sides as its denominator. The summary counts blank pairs separately. Pairing coverage uses all submitted rows, including blocked rows. A field omitted from both files leaves no row to compare. See the [three-field example](reviewer-workflow.md#what-if-both-reviewers-omit-a-field).
 
-These are descriptive summaries of the supplied tables, not estimates of reviewer accuracy or a validated reliability scale. A trial of double extraction found that errors remained after cross-checking in its particular binary-outcome tasks ([Tang et al., 2025](references.md#pmid-39764599)); it does not supply a universal error rate for reviews or validate this app. The practical lesson is to return to the source when resolving a disagreement—and to remember that agreement can share an error.
+[Tang et al. (2025)](references.md#pmid-39764599) found that errors remained after double extraction in their binary-outcome tasks. [Taffache (2026)](references.md#pmid-43098531) measured omissions against a separate set of expected cells. The [denominator comparison](literature-review.md#when-every-submitted-row-matches) explains why even complete agreement among the submitted rows cannot establish accuracy or completeness.
 
 ## Why preserve the decision trail?
 

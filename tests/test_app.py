@@ -88,6 +88,9 @@ class AppTests(unittest.TestCase):
 
     def test_comparison_metrics_show_explicit_denominators_and_download(self):
         self.compare()
+        self.assertEqual(self.app.metric[1].label, "Agreements")
+        self.assertTrue(any("missing from both files" in item.value for item in self.app.caption))
+        self.assertTrue(any("2 of the 3 planned fields" in item.value for item in self.app.markdown))
         coverage = self.app.dataframe[1].value
         self.assertEqual(coverage["Matched / submitted"].tolist(), ["19 / 20", "19 / 20"])
         self.assertEqual(coverage["Coverage"].tolist(), ["95.0%", "95.0%"])

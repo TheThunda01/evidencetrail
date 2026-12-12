@@ -136,13 +136,13 @@ The [methods and limitations](docs/methods-and-limitations.md) explain exactly w
 
 Choose **Compare reviewers** and select **Load reviewer demo** in each browser panel or **Demo reviewers** in the Python app. The synthetic tables [reviewer_a.csv](examples/reviewer_a.csv) and [reviewer_b.csv](examples/reviewer_b.csv) contain 19 comparable pairs. Of these, 17 agree on answer and evidence status, and two differ. Each table also has one unmatched record. Two matched pairs use different source locations.
 
-The summaries answer two questions: how much of each table could be compared, and how often nonblank entries matched.
+**What if both reviewers skip a field?** Suppose the form asks for setting, year and study design. Both reviewers enter the same setting and year. All submitted rows pair, but only two of the three planned fields appear. Check the report against the form. See the [worked example](docs/reviewer-workflow.md#what-if-both-reviewers-omit-a-field) and [research on missed items](docs/literature-review.md#when-every-submitted-row-matches).
 
 **Pairing coverage** divides the number of comparable pairs by all submitted rows on that side, including rows excluded because their keys are missing or duplicated. For the demo, that is 19 of 20 rows, or 95%, for each reviewer.
 
-**Nonblank agreement** compares each column separately: `value` and `evidence_status`. Its denominator includes only matched pairs with text on both sides. The summary counts one-sided blanks and joint blanks separately. An empty denominator produces an undefined rate, not zero.
+**Nonblank agreement** is calculated separately for `value` and `evidence_status`. Only matched pairs with text on both sides enter that column’s denominator. The summary counts one-sided blanks and joint blanks separately. The rate is undefined when the denominator is zero.
 
-The exact-match count includes pairs whose compared entries match, even when some entries are blank. A blank answer can be appropriate for `Not reported` or `Not applicable`, so blankness alone is not an extraction error. These summaries describe the submitted text, not extraction accuracy, reviewer reliability, or readiness for synthesis. See the [metric definitions](docs/methods-and-limitations.md#comparison-metrics) before interpreting a percentage.
+The **Agreements** count includes pairs whose values and evidence statuses match, even when some entries are blank. A blank answer can be appropriate for `Not reported` or `Not applicable`, so blankness alone is not an extraction error. These summaries describe the submitted text, not extraction accuracy, reviewer reliability, or readiness for synthesis. See the [metric definitions](docs/methods-and-limitations.md#comparison-metrics) before interpreting a percentage.
 
 For a matched pair, you can use either reviewer's answer, enter a different answer, or defer the decision. Each saved decision needs a reviewer name or identifier and a reason.
 
@@ -160,7 +160,7 @@ In the **browser demo**, selected CSV contents and decisions stay in browser mem
 
 In the **Python app**, processing occurs on the machine running it. A local session uses your computer; a separately hosted instance sends uploaded files to that host, where administrators and infrastructure may have access to runtime data. The repository examples are synthetic; do not add participant data or confidential research records to the public repository. Neither version is a persistent research repository.
 
-The optional whole-ZIP check reports `external_reference.matches` separately from the existing `consistent` payload result. With the option supplied, either mismatch makes the CLI exit with status 1. Without it, the previous receipt format and behavior are preserved. See [the round-2 review update](docs/literature-review.md#question-and-scope) for the reasoning.
+The optional whole-ZIP check reports `external_reference.matches` separately from the existing `consistent` payload result. With the option supplied, either mismatch makes the CLI exit with status 1. Without it, the previous receipt format and behavior are preserved. See [how to check an archive](docs/literature-review.md#how-to-check-an-archive) for the reasoning.
 
 ## Documentation
 
@@ -170,17 +170,16 @@ The optional whole-ZIP check reports `external_reference.matches` separately fro
 | [Assumptions](docs/assumptions.md) | Rationale, checks, and consequences of each material assumption |
 | [Reference list](docs/references.md) | Complete citations and the role of each source |
 | [Reference audit](docs/reference-audit.json) | Source checks, access levels, and remaining limitations |
-| [Editorial review](docs/review-2026-10-20.md) | Corrections and checks completed on October 20, 2026 |
-| [Documentation and workflow review](docs/review-2026-10-26.md) | Portable example commands and current validation |
-| [Maintenance and source review](docs/review-2026-10-21.md) | Current fixes, source checks, validation, and remaining limits |
+| [Methods and evidence](docs/literature-review.md) | Shared omissions, source checks, archive integrity and the December search update |
+| [Reviewer workflow](docs/reviewer-workflow.md) | Worked counts and an editable diagram |
 | [Project context](docs/project-context.md) | Background, rationale, and key themes |
 | [Biology and concepts](docs/biology-and-concepts.md) | Studies, reports, missingness, agreement, and certainty |
 | [Methods and limitations](docs/methods-and-limitations.md) | Exact checks, denominators, and boundaries |
 | [Data provenance](docs/data-provenance.md) | Synthetic examples and user-supplied records |
 | [Practical use](docs/practical-use.md) | Input/output contract and worked handoff |
-| [Sources and earlier review](docs/research-review-2026-10-13.md) | Prior evidence and related tools |
-| [Rapid literature review](docs/literature-review.md) | Search record, source appraisal, and implementation decisions |
 | [Getting started](docs/getting-started.md) / [Data dictionary](docs/data-dictionary.md) | App walkthrough and allowed values |
+
+Earlier checks from October 2026 cover [related tools](docs/research-review-2026-10-13.md), [editorial changes](docs/review-2026-10-20.md), [source checks](docs/review-2026-10-21.md) and [example commands](docs/review-2026-10-26.md).
 
 ## Development and reuse
 
@@ -204,7 +203,7 @@ These tests check the example cases. Effectiveness in real reviews still needs s
 
 ### Research basis and next steps
 
-The [research review](docs/research-review-2026-10-13.md) explains the scientific and practical guidance behind the expansion, including where established tools already address these needs. This is an evidence-informed design, not a validated intervention.
+The [methods guide](docs/literature-review.md#question-and-scope) explains how to check for missing fields, document a decision and compare a ZIP with an independent reference. The [search record](docs/literature-review.md#search-record) lists what was screened and which articles could be checked in full.
 
 A user evaluation would need to measure whether reviewers can map columns, identify known issues and resolve them against the original reports. The synthetic examples establish expected software behavior only.
 
@@ -213,5 +212,3 @@ See [CHANGELOG.md](CHANGELOG.md) for the version history.
 ### Reuse and citation
 
 The code is available under the [MIT license](LICENSE). If you use EvidenceTrail in research, the repository includes [citation metadata](CITATION.cff). Record the version you used so others can identify the same implementation.
-
-The current [rapid review](docs/literature-review.md) documents why the new bundle check focuses on an inspectable handoff, without claiming reduced error rates.

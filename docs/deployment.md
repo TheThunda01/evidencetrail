@@ -4,7 +4,7 @@ Terminology: [glossary](glossary.md). For assumptions and their limits, see [ass
 
 EvidenceTrail's browser demo is a static HTML, CSS, and JavaScript site. It can be published from this repository with **GitHub Pages**. No Streamlit account, Python server, database, API key, or separate hosting account is needed for this version.
 
-**Live app: [thethunda01.github.io/evidencetrail](https://thethunda01.github.io/evidencetrail/).** The public interface was checked on October 13, 2026 using the synthetic audit, clean-table, and reviewer examples, a CSV with renamed headers, decision downloads, session clearing, and desktop and phone-sized layouts.
+[Open the live app](https://thethunda01.github.io/evidencetrail/). Use the [deployment checklist](#verify-the-deployed-interface) after each release. The [reviewer walkthrough](reviewer-workflow.md) gives the expected counts for the synthetic examples.
 
 The browser demo accepts CSV files. The full Python app remains available for Excel input and audit ZIP exports; see the [local setup instructions](../README.md#quick-start).
 
@@ -53,7 +53,7 @@ The browser parity checks compare defined examples with Python behavior. They ar
 1. Open the public page without a signed-in hosting session.
 2. Run the synthetic audit demo. It should show 20 rows, two error findings, and three items for review.
 3. Run the clean example. It should show no audit findings and 20 pending review records.
-4. Compare the reviewer examples. Expect 19 comparable pairs, 17 agreements, two differences, one first-only record, one second-only record, and two locator changes.
+4. Compare the reviewer examples. Expect 19 comparable pairs, 17 agreements, two differences, one first-only record, one second-only record and two locator changes. Verify all four filters. Expand **Can both reviewers miss the same field?** with the keyboard. Check the [shared omission example](reviewer-workflow.md#what-if-both-reviewers-omit-a-field) against the comparison CSV and JSON.
 5. Select a CSV with different column names, complete the mapping, and run its audit. Check that no request sends the selected file's contents to a server.
 6. Record a clearly labeled test decision. Download its CSV and JSON, and inspect the decision, rationale, source fingerprints, and mappings.
 7. Clear the session and confirm that loaded sources, results, and decisions are removed from the page. Refresh and confirm that they do not return from browser storage.
@@ -62,11 +62,11 @@ Only CSV is supported in this deployment. Excel workbooks and audit ZIP bundles 
 
 ## Data handling
 
-The page reads selected CSV files and holds working data in browser memory. It does not send their contents to GitHub or an analysis service, use a backend database, or persist records in browser storage. Scripts and styles are supplied with the site; no third-party CDN or AI service is required. Ordinary page and asset requests still go to the static host. GitHub documents [visitor IP logging](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
+The page reads selected CSV files and holds working data in browser memory. It does not send their contents to GitHub or an analysis service, use a backend database, or persist records in browser storage. The site serves its own scripts and styles. Ordinary page and asset requests still go to the static host. GitHub documents [visitor IP logging](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
 
 Downloads are created in the browser and may contain research records, reviewer names, and rationales. The audit JSON includes identifiers and field summaries; it is not an anonymized artifact. Clearing the page does not delete downloaded files or change the host's ordinary access records.
 
-For the Python app, uploaded files are processed on the machine running the application. That is a different architecture: a remotely hosted Python instance receives the upload. Its infrastructure needs its own assessment before confidential use.
+For the Python app, uploaded files are processed on the machine running the application. A remotely hosted Python instance receives the upload. Its infrastructure needs its own assessment before confidential use.
 
 ## Updates
 
