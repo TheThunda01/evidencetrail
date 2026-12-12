@@ -35,10 +35,29 @@ class ReferenceTests(unittest.TestCase):
                     self.assertIn("https://pubmed.ncbi.nlm.nih.gov/" + entry["pmid"] + "/", section)
                     self.assertIn("https://doi.org/" + entry["doi"], section)
 
+    def test_review_uses_the_portfolio_sections(self):
+        guide = (DOCS / "literature-review.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^## (.+)$", guide, re.MULTILINE), [
+            "Question and scope", "Search record", "What the sources support",
+            "Changes made", "Remaining work", "Limits of this review",
+        ])
+
+    def test_search_logs_have_selection_criteria_and_decisions(self):
+        for path in [DOCS / "search-log.json", *DOCS.glob("search-update-*.json")]:
+            with self.subTest(log=path.name):
+                log = load(path.name)
+                for key in ("search_date", "scope", "inclusion_criteria", "exclusion_criteria",
+                            "searches", "screening"):
+                    self.assertTrue(log.get(key), key)
+                self.assertIsInstance(log["searches"], list)
+                self.assertIsInstance(log["screening"], (list, dict))
+
     def test_follow_up_records_and_new_citations_reconcile(self):
         search = load("search-update-03.json")
-        entries = search["screened"]
-        self.assertEqual(len(entries), search["returned_count"])
+        entries = search["screening"]
+        query, = search["searches"]
+        self.assertEqual(len(entries), query["returned_count"])
+        self.assertCountEqual([item["pmid"] for item in entries], query["retrieved_ids"])
         self.assertEqual(len({item["pmid"] for item in entries}), len(entries))
         included = {item["pmid"]: item["doi"] for item in entries if item["decision"] == "include"}
         self.assertCountEqual(included, search["newly_retained_pmids"])

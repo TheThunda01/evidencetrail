@@ -1,30 +1,44 @@
 {
   "search_date": "2026-12-11",
   "round": 3,
-  "database": "PubMed",
   "scope": "Follow-up to the title search in search-log.json. Check how extraction studies account for omitted values and distinguish correct content from source support.",
-  "selection": "Retain general methods or evaluations relevant to the comparison workflow. Track overlaps by PMID. Exclude correspondence specific to a single review from the methods evidence.",
-  "request": {
-    "date_type": "publication",
-    "date_from": "2026/10/21",
-    "date_to": "2026/12/11",
-    "max_results": 20,
-    "max_abstract_chars": 7000,
-    "max_nested_results": 30,
-    "sort": "relevance",
-    "offset": 0,
-    "query": "\"data extraction\"[Title] AND (review*[Title] OR meta-analysis[Title])"
-  },
-  "query_translation": "\"data extraction\"[Title] AND (\"review*\"[Title] OR \"meta-analysis\"[Title]) AND 2026/10/21:2026/12/11[Date - Publication]",
-  "total_count": 4,
-  "returned_count": 4,
-  "offset": 0,
-  "next_offset": null,
-  "has_more": false,
-  "pagination_limited": false,
-  "field_pages": [],
-  "warnings": [],
-  "screened": [
+  "inclusion_criteria": [
+    "Primary methods studies or evaluations relevant to interpreting extracted values, missing fields or source support.",
+    "Publication date from 21 October to 11 December 2026 in the follow-up PubMed title search."
+  ],
+  "exclusion_criteria": [
+    "Records screened in the original search, matched on PMID.",
+    "Correspondence about a specific review without a general evaluation of extraction methods."
+  ],
+  "searches": [
+    {
+      "source": "PubMed",
+      "date_type": "publication",
+      "date_from": "2026/10/21",
+      "date_to": "2026/12/11",
+      "max_results": 20,
+      "max_abstract_chars": 7000,
+      "max_nested_results": 30,
+      "sort": "relevance",
+      "offset": 0,
+      "query": "\"data extraction\"[Title] AND (review*[Title] OR meta-analysis[Title])",
+      "query_translation": "\"data extraction\"[Title] AND (\"review*\"[Title] OR \"meta-analysis\"[Title]) AND 2026/10/21:2026/12/11[Date - Publication]",
+      "total_count": 4,
+      "returned_count": 4,
+      "next_offset": null,
+      "has_more": false,
+      "pagination_limited": false,
+      "field_pages": [],
+      "warnings": [],
+      "retrieved_ids": [
+        "42790183",
+        "42863228",
+        "43098531",
+        "43070189"
+      ]
+    }
+  ],
+  "screening": [
     {
       "pmid": "42790183",
       "title": "Study identification, data extraction, and inter-bout interval classification in a meta-analysis of short-bout accumulated exercise.",
