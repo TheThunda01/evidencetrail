@@ -1,20 +1,18 @@
 # EvidenceTrail
 
-EvidenceTrail helps review teams check what they extracted from source reports and work through disagreements.
+**Check a CSV extraction table for missing source locations, compare two reviewers’ entries and export the decisions.**
 
-[Try the browser demo](https://thethunda01.github.io/evidencetrail/) and choose **Load demo** under **Audit a table**. The sample has 20 synthetic rows and five planted issues. Start with the missing source location in row 6, then choose **Load clean table** to see how the findings change. No account or installation is needed.
+[Open the browser demo](https://thethunda01.github.io/evidencetrail/) and select **Run demo audit**. Look at spreadsheet row 6. Record `R005` names a responsible organization but leaves the source locator empty. The [20-row example](examples/demo_records.csv) has five planted findings. Choose **Load clean table**, then **Run audit**, to compare the results.
 
 [Compare two reviewers](#compare-reviewers-and-record-decisions) · [Inspect the example results](#example-results) · [Open the CSV template](examples/extraction_template.csv) · [Run the Python app](#quick-start)
 
 This is an early working prototype, version **0.3.0**. EvidenceTrail checks table structure and consistency. Review the sources to assess scientific accuracy.
 
-![EvidenceTrail's live browser demo, with audit and reviewer comparison workspaces](docs/images/web-demo.jpg)
-
 ## Why this project
 
-EvidenceTrail supports the human research workflow in [From biological measurements to better experiments](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md). It makes extracted answers, source locations, and recorded disagreements inspectable so readers can question the evidence behind a conclusion. Scientific interpretation remains with the reviewer.
+If two reviewers enter the same answer, both may still have missed a qualification in the source. Save the report identifier, page or table location and the reason for any correction so another reader can retrace the decision. The [Cochrane Handbook, chapter 5](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05) discusses extracting data, linking reports of the same study and resolving disagreements.
 
-An extracted answer needs a source, a clear account of what that source says, and a record of review. Missing or inconsistent details can make later synthesis harder. EvidenceTrail flags some of these problems so a researcher can check the source and decide what to correct.
+![EvidenceTrail browser demo with the row 6 example loaded and the Run demo audit button](docs/images/web-demo.jpg)
 
 ## What it does
 
@@ -208,7 +206,7 @@ These tests check the example cases. Effectiveness in real reviews still needs s
 
 The [research review](docs/research-review-2026-10-13.md) explains the scientific and practical guidance behind the expansion, including where established tools already address these needs. This is an evidence-informed design, not a validated intervention.
 
-Future work could add configurable validation rules, support for other table structures, and carefully evaluated Portable Document Format (PDF) or artificial intelligence (AI) assistance. Before claiming research benefits, a user pilot should assess whether people can map columns and find and resolve known issues.
+A user evaluation would need to measure whether reviewers can map columns, identify known issues and resolve them against the original reports. The synthetic examples establish expected software behavior only.
 
 See [CHANGELOG.md](CHANGELOG.md) for the version history.
 

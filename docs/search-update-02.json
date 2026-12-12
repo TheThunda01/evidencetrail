@@ -95,7 +95,7 @@
     "official_sources_inspected": 2
   },
   "limits": [
-    "Narrow single-database single-reviewer update with AI assistance; not a systematic review.",
+    "This update covered one database with a single screening pass. Its scope was limited.",
     "Same calendar date as round1; not evidence of a later surveillance interval.",
     "No third-party implementation code copied; no external correctness certification."
   ]

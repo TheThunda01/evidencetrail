@@ -268,3 +268,25 @@ test("a late file read cannot replace a newer choice or a cleared session", asyn
   assert.equal(await afterClear, false);
   assert.equal(state.audit.source, null);
 });
+
+test("delayed example fetch respects files selected on either side and a cleared session", async () => {
+  const { loadInitialExamples, replaceSource } = await import("../docs/web-source.mjs");
+  const session = () => ({ audit: {}, comparison: { sources: [], mappings: [] } });
+  const source = { table: { headers: [...REQUIRED_COLUMNS] } };
+  for (const clear of [false, true]) {
+    const state = session();
+    const loaded = [];
+    let finish;
+    const fetchExamples = () => new Promise(resolve => { finish = resolve; });
+    const start = loadInitialExamples(state, fetchExamples, (flow, index, key) => loaded.push(key));
+    if (clear) {
+      Object.assign(state, session());
+    } else {
+      await replaceSource(state, "audit", 0, async () => source);
+      await replaceSource(state, "comparison", 1, async () => source);
+    }
+    finish();
+    await start;
+    assert.deepEqual(loaded, clear ? [] : ["reviewer_a"]);
+  }
+});

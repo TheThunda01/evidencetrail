@@ -28,3 +28,20 @@ export async function replaceSource(state, workflow, index, read) {
     return false;
   }
 }
+
+/** Capture the session before fetching the examples. Skip any slot the user touched. */
+export async function loadInitialExamples(state, fetchExamples, loadSample) {
+  const slots = [
+    ["audit", state.audit, 0, "demo"],
+    ["comparison", state.comparison, 0, "reviewer_a"],
+    ["comparison", state.comparison, 1, "reviewer_b"],
+  ];
+  await fetchExamples();
+  const pending = [];
+  for (const [workflow, initial, index, key] of slots) {
+    if (state[workflow] === initial && !initial.tokens?.[index]) {
+      pending.push(loadSample(workflow, index, key));
+    }
+  }
+  await Promise.all(pending);
+}

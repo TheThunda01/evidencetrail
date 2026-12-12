@@ -52,6 +52,6 @@ The comparison completes the earlier optional-reference feature; an actual team 
 
 ## Limits of this review
 
-Searches used one bibliographic database, English query terms, a recent publication window, and only two relevance-ranked pages. Selection was purposive and done by one reviewer with AI assistance. It was not preregistered, independently screened, or exhaustive; publication and indexing delays may omit recent work. Source-specific accuracy or time estimates were deliberately not generalized. The access limitations above are part of the appraisal, not an assumption that unavailable methods were sound.
+Searches used one bibliographic database, English query terms, a recent publication window, and only two relevance-ranked pages. Selection was purposive, with a single screening pass. The review had no preregistration or independent screening. Publication and indexing delays may have affected coverage. Source-specific accuracy or time estimates were deliberately not generalized. The access limitations above are part of the appraisal, not an assumption that unavailable methods were sound.
 
 The round-2 biomedical query produced no directly applicable retained publication. This narrow technical decision rests on official specification/API semantics and executable tests, not a new study of research-workflow effectiveness. The update does not expand the first review into a systematic review.

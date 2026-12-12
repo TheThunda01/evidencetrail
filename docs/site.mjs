@@ -1,5 +1,5 @@
 import {REQUIRED_COLUMNS, EVIDENCE_STATUSES, parseCSV, applyMapping, audit, compare, csvExport} from './web-core.mjs';
-import { replaceSource } from './web-source.mjs';
+import { loadInitialExamples, replaceSource } from './web-source.mjs';
 
 const APP_VERSION = '0.3.0';
 const LABELS = {record_id:'Record ID',report_id:'Report ID',field:'Extraction field',value:'Extracted value',evidence_status:'Evidence status',source_locator:'Source locator',review_status:'Review status'};
@@ -20,7 +20,51 @@ function heading(parent,number,title,description='') { append(parent,append(node
 function download(name,content,type='text/csv;charset=utf-8') { const url=URL.createObjectURL(new Blob([content],{type})); const link=node('a'); link.href=url; link.download=name; document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
 function jsonDownload(name,content) { download(name,JSON.stringify(content,null,2)+'\n','application/json;charset=utf-8'); }
 function safeText(value) { if(value===null||value===undefined) return ''; if(Array.isArray(value)) return value.join(', '); return String(value); }
-function table(parent,rows,columns,empty='No records to display.') { if(!rows.length) return notice(parent,empty); const container=node('div','','table-wrap'), grid=node('table'), header=node('tr'); for(const [key,label] of columns) { const th=node('th',label); th.scope='col'; header.append(th); } append(grid,append(node('thead'),header)); const body=node('tbody'); for(const row of rows.slice(0,200)) { const tr=node('tr'); for(const [key] of columns) { const td=node('td'); const value=safeText(row[key]); if(['severity','status'].includes(key)) append(td,node('span',value,`tag ${value.toLowerCase().replaceAll(' ','-')}`)); else td.textContent=value; tr.append(td); } body.append(tr); } grid.append(body); if(rows.length>200) append(grid,node('caption',`Showing the first 200 of ${rows.length.toLocaleString()} records. Downloads include all records.`)); append(parent,append(container,grid)); return container; }
+function table(parent, rows, columns, empty = 'No records to display.') {
+  if (!rows.length) return notice(parent, empty);
+  const container = node('div', '', 'table-wrap');
+  container.tabIndex = 0;
+  container.setAttribute('role', 'region');
+  container.setAttribute('aria-label', columns.map(([, label]) => label).slice(0, 3).join(', '));
+  const grid = node('table');
+  grid.setAttribute('role', 'table');
+  const header = grid.createTHead().insertRow();
+  header.setAttribute('role', 'row');
+  for (const [, label] of columns) {
+    const th = node('th', label);
+    th.scope = 'col';
+    th.setAttribute('role', 'columnheader');
+    header.append(th);
+  }
+  const body = grid.createTBody();
+  body.setAttribute('role', 'rowgroup');
+  for (const row of rows.slice(0, 200)) {
+    const tr = body.insertRow();
+    tr.setAttribute('role', 'row');
+    for (const [key, label] of columns) {
+      const td = tr.insertCell();
+      td.setAttribute('role', 'cell');
+      const mobileLabel = node('span', label, 'mobile-label');
+      mobileLabel.setAttribute('aria-hidden', 'true');
+      const value = safeText(row[key]);
+      const style = ['severity', 'status'].includes(key) ? `tag ${value.toLowerCase().replaceAll(' ', '-')}` : '';
+      append(td, mobileLabel, node('span', value, style));
+    }
+  }
+  if (rows.length > 200) {
+    grid.createCaption().textContent = `Showing the first 200 of ${rows.length.toLocaleString()} records. Downloads include all records.`;
+  }
+  append(parent, append(container, grid));
+  return container;
+}
+
+function focusResults(output) {
+  const heading = output.querySelector('h2, [role="alert"]');
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start' });
+}
 function metrics(parent,items) { const group=node('div','',`metrics ${items.length>4?'six':''}`); for(const [label,count] of items) append(group,append(node('div','','metric'),node('strong',Number(count).toLocaleString()),node('span',label))); parent.append(group); }
 async function sha256(bytes) { const digest=await crypto.subtle.digest('SHA-256',bytes); return [...new Uint8Array(digest)].map(value=>value.toString(16).padStart(2,'0')).join(''); }
 async function sourceFrom(name,bytes) { if(bytes.byteLength>MAX_BYTES) throw Error('This CSV exceeds the 5 MiB limit.'); const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes); const table=parseCSV(text); return {filename:name,sha256:await sha256(bytes),table}; }
@@ -30,7 +74,13 @@ function complete(mapping) { return REQUIRED_COLUMNS.every(key=>mapping[key]); }
 function auditProvenance() { const source=state.audit.source; return {application_version:APP_VERSION,filename:source.filename,sha256:source.sha256,mapping:{...state.audit.mapping}}; }
 function comparisonProvenance() { const current=state.comparison; return {application_version:APP_VERSION,compared_columns:['value','evidence_status'],first:{filename:current.sources[0].filename,sha256:current.sources[0].sha256,mapping:{...current.mappings[0]}},second:{filename:current.sources[1].filename,sha256:current.sources[1].sha256,mapping:{...current.mappings[1]}},key_columns:['report_id','field']}; }
 function clearComparison() { state.comparison.result=null; state.comparison.decisions=[]; }
-async function loadSample(workflow,index,key) { const bytes=new TextEncoder().encode(examples[key].csv); await load(workflow,index,()=>sourceFrom(examples[key].filename,bytes)); }
+async function loadSample(workflow, index, key) {
+  const bytes = new TextEncoder().encode(examples[key].csv);
+  await load(workflow, index, async () => ({
+    ...await sourceFrom(examples[key].filename, bytes),
+    example: key
+  }));
+}
 async function load(workflow, index, read) {
   const panel = $(workflow === 'audit' ? 'audit-panel' : 'compare-panel');
   const target = () => panel.querySelector(`[data-upload-slot="${index}"]`);
@@ -45,16 +95,45 @@ function sourceControls(parent,workflow,index,samples,label) { const actions=nod
 function render(workflow) { if(workflow==='audit') renderAudit(); else renderComparison(); }
 function renderAudit() {
   const panel=$('audit-panel'); panel.replaceChildren(); const current=state.audit;
-  heading(panel,'1','Choose a table','Start with an example, or open your own UTF-8 CSV.');
+  const demo = node('aside', '', 'demo-action');
+  demo.hidden = true;
+  panel.append(demo);
+  heading(panel,'1','Choose a table','Load an example or open your own UTF-8 CSV.');
   sourceControls(panel,'audit',0,[['Load demo','demo'],['Load clean table','clean']],'Upload a CSV');
   if(examples) append(panel,button('Download demo CSV',()=>download(examples.demo.filename,examples.demo.csv),'text-button'));
   if(!current.source) {notice(panel,'Choose a table to review its column mapping.');return;}
   sourceSummary(panel,current.source);
   heading(panel,'2','Review the column mapping','Each source column can map to one required field. Additional columns are left out of the audit.');
-  const mapping=node('div','','section'), output=node('div'); const run=button('Run audit',()=>{output.replaceChildren();try {current.result=audit(applyMapping(current.source.table,current.mapping));renderAuditResults(output);} catch(error) {current.result=null;notice(output,error.message,true);}},'primary');
-  run.disabled=!complete(current.mapping);
-  mappingPanel(mapping,current.source,current.mapping,()=>{current.result=null;output.replaceChildren();run.disabled=!complete(current.mapping);});
-  append(panel,mapping,run,output); if(current.result) renderAuditResults(output);
+  const mapping = node('div', '', 'section');
+  const output = node('div');
+  function runAudit() {
+    output.replaceChildren();
+    try {
+      current.result = audit(applyMapping(current.source.table, current.mapping));
+      renderAuditResults(output);
+    } catch (error) {
+      current.result = null;
+      notice(output, error.message, true);
+    }
+    focusResults(output);
+  }
+  const run = button('Run audit', runAudit, 'primary');
+  function updateControls() {
+    run.disabled = !complete(current.mapping);
+    demo.hidden = current.source.example !== 'demo'
+      || !REQUIRED_COLUMNS.every(key => current.mapping[key] === key);
+  }
+  append(demo, append(node('div'), node('h2', 'Find the missing source in row 6'),
+    node('p', 'The example has 20 synthetic rows and five planted findings. Check why R005 needs a source locator.')),
+    button('Run demo audit', runAudit, 'primary'));
+  updateControls();
+  mappingPanel(mapping, current.source, current.mapping, () => {
+    current.result = null;
+    output.replaceChildren();
+    updateControls();
+  });
+  append(panel, mapping, run, output);
+  if (current.result) renderAuditResults(output);
 }
 function renderAuditResults(parent) {
   parent.replaceChildren(); parent.className='results'; const result=state.audit.result;
@@ -74,7 +153,7 @@ function renderComparison() {
   const panel=$('compare-panel'); panel.replaceChildren(); const current=state.comparison;
   heading(panel,'1','Choose the two reviewer tables','Records match only when the trimmed report ID and extraction field are complete and unique on both sides.');
   const columns=node('div','','columns'), output=node('div');
-  const run=button('Compare reviewers',()=>{output.replaceChildren();try { current.result=compare(applyMapping(current.sources[0].table,current.mappings[0]),applyMapping(current.sources[1].table,current.mappings[1]));renderComparisonResults(output);} catch(error) {clearComparison();notice(output,error.message,true);}},'primary');
+  const run=button('Compare reviewers',()=>{output.replaceChildren();try { current.result=compare(applyMapping(current.sources[0].table,current.mappings[0]),applyMapping(current.sources[1].table,current.mappings[1]));renderComparisonResults(output);} catch(error) {clearComparison();notice(output,error.message,true);} focusResults(output);},'primary');
   function updateMapping() {clearComparison();output.replaceChildren();run.disabled=!current.sources.every(Boolean)||!current.mappings.every(complete);}
   for(let index=0;index<2;index++) { const side=node('div','','source-panel'), name=index?'Second reviewer':'First reviewer'; append(side,node('h3',name)); sourceControls(side,'comparison',index,[['Load reviewer demo',index?'reviewer_b':'reviewer_a']],`Upload ${name.toLowerCase()} CSV`); const source=current.sources[index]; if(source) {sourceSummary(side,source);mappingPanel(side,source,current.mappings[index],updateMapping,`${name}: `);} append(columns,side); }
   run.disabled=!current.sources.every(Boolean)||!current.mappings.every(complete);
@@ -151,4 +230,14 @@ function setTab(which) {for(const name of ['audit','compare']) {const active=nam
 for(const name of ['audit','compare']) {$(name+'-tab').addEventListener('click',()=>setTab(name));$(name+'-tab').addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?'audit':event.key==='End'?'compare':name==='audit'?'compare':'audit';setTab(next);$(next+'-tab').focus();}});}
 $('clear-session').addEventListener('click',()=>{state.audit={source:null,mapping:{},result:null};state.comparison={sources:[null,null],mappings:[{},{}],result:null,decisions:[]};renderAudit();renderComparison();$('session-status').textContent='Session cleared. Files, mappings, results, and decisions have been removed from this page.';});
 renderAudit();renderComparison();
-try { const response=await fetch('./web-examples.json');if(!response.ok) throw Error('The example files could not be loaded. You can still upload your own CSV.');examples=await response.json();renderAudit();renderComparison();await Promise.all([loadSample('audit',0,'demo'),loadSample('comparison',0,'reviewer_a'),loadSample('comparison',1,'reviewer_b')]); } catch(error) {notice($('audit-panel'),error.message||'The examples could not be loaded. You can still upload your own CSV.',true);}
+try {
+  await loadInitialExamples(state, async () => {
+    const response = await fetch('./web-examples.json');
+    if (!response.ok) throw Error('The examples could not be loaded. You can still open a CSV.');
+    examples = await response.json();
+  }, loadSample);
+  renderAudit();
+  renderComparison();
+} catch (error) {
+  notice($('audit-panel'), error.message || 'The examples could not be loaded. You can still open a CSV.', true);
+}

@@ -90,4 +90,4 @@ Record time to identify planted issues, missed issues, unnecessary flags, mappin
 
 These would be **future evaluation results**. Automated software tests and a successful demonstration show that specified behavior works on tested examples; they do not demonstrate reduced extraction errors in real reviews.
 
-Further development could add configurable validation schemas, support for additional row structures, and independently evaluated PDF or AI assistance. Any such feature should retain the original evidence, make failures visible, and allow human correction. Real-world validation, privacy review for the intended hosting environment, and accessibility testing remain separate work.
+Evaluation on real reviews would need to document the source evidence, the checks that failed and how reviewers corrected errors. Privacy and accessibility also need evaluation in the intended setting.

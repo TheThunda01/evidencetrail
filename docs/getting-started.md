@@ -10,7 +10,7 @@ The two versions use the same required fields, status meanings, and comparison r
 
 ## Browser quick start
 
-1. Open **Audit a table** and choose **Load demo**, then **Run audit**. The example contains 20 rows and five planted findings. **Load clean table** provides a comparison with no findings.
+1. Select **Run demo audit** under **Audit a table**. Find the blank source locator in spreadsheet row 6. The example contains 20 rows and five planted findings. Choose **Load clean table**, then **Run audit**, for a comparison with no findings. **Load demo** restores the original example.
 2. To use your own data, select it under **Upload a CSV**, review the seven column assignments, and choose **Run audit**. The file is read in browser memory rather than uploaded to the site host.
 3. Inspect the findings and expand **Review evidence status and missing metadata by field**. **Download findings CSV** saves the issues; **Download audit JSON** includes the issues, counts, field summary, source fingerprint, and mapping. The browser does not export Markdown audit reports or ZIP bundles.
 4. Open **Compare reviewers**, load the reviewer demo in both panels or select your two CSV files, then choose **Compare reviewers**. Use **Show records** to inspect differences, unmatched records, or locator changes. The comparison JSON includes source information and blocked-key issues alongside the comparison results.
